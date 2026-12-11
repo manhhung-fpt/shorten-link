@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mở rộng link rút gọn, tìm URL đích và xem từng bước chuyển hướng. Công cụ đơn giản cho TikTok, Bitly, TinyURL và nhiều dịch vụ khác.">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Mở Link — Biết đích đến trước khi bấm</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Mở Link — trang chủ"><img src="/favicon.svg" alt="" width="38" height="38">mở<span>link</span><span class="brand-dot">.</span></a>
+      <a class="nav-link" href="#how-it-works">Cách hoạt động <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> URL UNSHORTENER & REDIRECT CHECKER</div>
+          <h1 id="hero-title">Link ngắn.<br>Đích đến <span class="highlight">rõ ràng.<svg viewBox="0 0 360 18" aria-hidden="true"><path d="M4 12Q165-3 354 8"/></svg></span></h1>
+          <p class="hero-description">Đằng sau một đường link ngắn là gì?<br>Dán liên kết, xem URL đích và từng bước<br class="desktop-break"> chuyển hướng — chỉ trong vài giây.</p>
+          <div class="hero-benefits"><span><b>✓</b> Miễn phí</span><span><b>✓</b> Không cần tài khoản</span></div>
+          <div class="path-illustration" aria-hidden="true"><span>link ngắn</span><i></i><span class="path-node">↗</span><i></i><span class="path-destination">đích đến <b>↗</b></span></div>
+        </div>
+        <div class="checker-card">
+          <div class="card-top"><span class="tool-icon" aria-hidden="true">↗</span><span class="card-tag">THEO DẤU LIÊN KẾT</span></div>
+          <h2>Mở link của bạn</h2>
+          <p class="card-description">Tìm địa chỉ thật phía sau liên kết rút gọn.</p>
+          <form id="resolve-form">
+            <label for="url-input">Liên kết cần kiểm tra</label>
+            <div class="input-wrap"><span aria-hidden="true">↗</span><input id="url-input" name="url" type="url" inputmode="url" placeholder="https://vt.tiktok.com/..." autocomplete="off" spellcheck="false" required maxlength="4096" aria-describedby="input-help"></div>
+            <button class="submit-button" id="submit-button" type="submit"><span id="submit-label">Tìm URL gốc</span><span class="submit-arrow" aria-hidden="true">↗</span></button>
+            <p id="input-help" class="input-help">Hỗ trợ liên kết bắt đầu bằng http:// hoặc https://</p>
+          </form>
+          <div class="example-row"><span>Thử nhanh</span><button id="example-button" type="button">Link TikTok mẫu <span aria-hidden="true">↗</span></button></div>
+          <div id="loading" class="loading" role="status" hidden><span class="spinner"></span>Đang lần theo các bước chuyển hướng…</div>
+          <div id="error" class="error-message" role="alert" hidden></div>
+          <div class="card-note"><svg width="15" height="17" viewBox="0 0 20 22" fill="none" aria-hidden="true"><path d="m10 2 7 3v6c0 4-7 8-7 8s-7-4-7-8V5l7-3Z" stroke="currentColor" stroke-width="1.5"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.5"/></svg><span>Không lưu lịch sử liên kết bạn kiểm tra.</span></div>
+        </div>
+      </section>
+      <section id="result" class="result-card" aria-labelledby="result-title" aria-live="polite" hidden>
+        <div class="result-header"><div><div class="eyebrow">ĐÃ KIỂM TRA</div><h2 id="result-title">Đây là đích đến của bạn.</h2></div><span class="result-meta" id="result-meta"></span></div>
+        <label class="result-label" for="final-url">URL đích</label>
+        <div class="final-url-row"><input id="final-url" type="text" readonly><button id="copy-button" type="button">Sao chép <span aria-hidden="true">⧉</span></button></div>
+        <div class="result-actions"><p id="result-message"></p><a id="open-link" href="#" target="_blank" rel="noopener noreferrer">Mở liên kết <span aria-hidden="true">↗</span></a></div>
+        <p id="result-warning" class="warning-message" hidden></p>
+        <details open><summary>Hành trình chuyển hướng <span id="chain-count"></span></summary><ol id="redirect-chain" class="redirect-chain"></ol></details>
+        <p class="result-footnote">URL đích không đồng nghĩa với liên kết an toàn. Hãy kiểm tra tên miền trước khi truy cập.</p>
+      </section>
+      <section class="compatibility" aria-label="Dịch vụ hỗ trợ"><span>MỘT CÔNG CỤ, NHIỀU LOẠI LINK</span><div><b class="tiktok">♪ <span>TikTok</span></b><b class="bitly">bitly<span>↗</span></b><b class="tinyurl">tinyurl</b><span class="and-more">và nhiều hơn nữa <span aria-hidden="true">↗</span></span></div></section>
+      <section id="how-it-works" class="how-section" aria-labelledby="how-title"><div class="how-intro"><div class="eyebrow">ĐƠN GIẢN TỪ ĐẦU ĐẾN CUỐI</div><h2 id="how-title">Ba bước. Một đích đến.</h2><p>Không cài đặt. Không vòng vo.</p></div><div class="steps"><article><span class="step-number">01</span><h3>Dán liên kết</h3><p>Copy đường link rút gọn bạn muốn kiểm tra vào ô phía trên.</p></article><article><span class="step-number">02</span><h3>Theo dấu chuyển hướng</h3><p>Chúng tôi lần theo từng bước chuyển hướng HTTP của liên kết.</p></article><article><span class="step-number">03</span><h3>Xem URL đích</h3><p>Biết địa chỉ cuối cùng, sao chép hoặc mở khi bạn sẵn sàng.</p></article></div></section>
+      <p class="support-note">Một số website yêu cầu đăng nhập, chặn bot hoặc chuyển trang bằng JavaScript có thể không trả về URL cuối cùng.</p>
+    </main>
+    <footer><a class="footer-brand" href="/">mởlink.</a><span>Bớt một chút bí ẩn. Thêm một chút an tâm.</span><span class="footer-label">MADE FOR THE CURIOUS ↗</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" hidden>Đã sao chép liên kết ✓</div>
+</body>
+</html>

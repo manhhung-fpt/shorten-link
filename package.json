@@ -1,0 +1,13 @@
+{
+  "name": "mo-link",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Công cụ mở rộng URL và kiểm tra chuyển hướng đơn giản",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
